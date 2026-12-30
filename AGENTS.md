@@ -12,5 +12,13 @@ Rules for AI agents working in the Falco plugin registry.
   `go run ./cmd/mkregistry -root <this repo> -check`.
 - Every plugin must state `author` and `published` in its front matter; the
   review the Falco client shows names them.
+- Plugin behavior tests live in `plugins/<id>/tests/` (Go files plus a
+  `package` file naming the falco package they are copied into). They import
+  `falco/internal` packages, which a separate module cannot import, so they
+  only run through `tests/run.sh`, never in place. Run
+  `FALCO_DIR=../falco ./tests/run.sh` before committing a plugin change; CI
+  runs the same script against the pinned `FALCO_REF`.
+- Keep each plugin's `README.md` (public description, settings, known limits)
+  and `AGENTS.md` accurate when the plugin changes.
 - Keep the repository public-safe: no secrets, credentials or private notes.
   `.local/` is ignored and stays out of commits.

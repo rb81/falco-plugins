@@ -1,9 +1,11 @@
 # Registry check: on every push to main and every pull request, verify that
 # the generated files (index.yaml, plugin.yaml, plugin.zip, versions/) match
-# what cmd/mkregistry builds from the plugin sources, and that every published
-# artifact still matches the hashes recorded in its plugin.yaml. The tool
-# lives in the falco repository and is pinned to the commit in FALCO_REF;
-# bump that ref when mkregistry changes so builds stay reproducible.
+# what cmd/mkregistry builds from the plugin sources, that every published
+# artifact still matches the hashes recorded in its plugin.yaml, and that
+# every plugin's behavior tests pass. The tools live in the falco repository
+# and are pinned to the commit in FALCO_REF; bump that ref when falco changes
+# so builds stay reproducible (the falco commit must be pushed to GitHub
+# first, so CI can check it out).
 name: Registry check
 
 on:
@@ -16,7 +18,7 @@ permissions:
   contents: read
 
 env:
-  FALCO_REF: 5d0c948838af9ede0e47a9b68a1ad7b9dad81feb
+  FALCO_REF: 4efc6329a3d508e821521a8dbcd069bd45e1f9b7
 
 jobs:
   check:
@@ -41,3 +43,25 @@ jobs:
       - name: Verify generated files
         working-directory: falco
         run: go run ./cmd/mkregistry -root "$GITHUB_WORKSPACE" -check
+
+  plugin-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the registry
+        uses: actions/checkout@v7
+
+      - name: Check out falco (pinned)
+        uses: actions/checkout@v7
+        with:
+          repository: rb81/falco
+          ref: ${{ env.FALCO_REF }}
+          path: falco
+
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: falco/go.mod
+          cache-dependency-path: falco/go.mod
+
+      - name: Run plugin behavior tests
+        run: FALCO_DIR="$GITHUB_WORKSPACE/falco" ./tests/run.sh
