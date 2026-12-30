@@ -1,0 +1,42 @@
+# Registry check: on every push to main and every pull request, verify that
+# the generated files (index.yaml, plugin.yaml, plugin.zip, versions/) match
+# what cmd/mkregistry builds from the plugin sources, and that every published
+# artifact still matches the hashes recorded in its plugin.yaml. The tool
+# lives in the falco repository and is pinned to the commit in FALCO_REF;
+# bump that ref when mkregistry changes so builds stay reproducible.
+name: Registry check
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  FALCO_REF: 95d03802347ae93381a90a84b6df26e1c5f874df
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the registry
+        uses: actions/checkout@v7
+
+      - name: Check out falco (pinned)
+        uses: actions/checkout@v7
+        with:
+          repository: rb81/falco
+          ref: ${{ env.FALCO_REF }}
+          path: falco
+
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: falco/go.mod
+
+      - name: Verify generated files
+        working-directory: falco
+        run: go run ./cmd/mkregistry -root "$GITHUB_WORKSPACE" -check
