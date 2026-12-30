@@ -16,7 +16,7 @@ permissions:
   contents: read
 
 env:
-  FALCO_REF: 95d03802347ae93381a90a84b6df26e1c5f874df
+  FALCO_REF: 5d0c948838af9ede0e47a9b68a1ad7b9dad81feb
 
 jobs:
   check:
@@ -36,6 +36,7 @@ jobs:
         uses: actions/setup-go@v7
         with:
           go-version-file: falco/go.mod
+          cache-dependency-path: falco/go.mod
 
       - name: Verify generated files
         working-directory: falco
