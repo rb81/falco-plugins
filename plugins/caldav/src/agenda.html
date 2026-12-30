@@ -1,0 +1,18 @@
+<style>
+  .agenda { display: flex; flex-direction: column; gap: var(--s3); }
+  .agenda h2 { font-size: var(--t-md); }
+  .agenda ul { list-style: none; padding: 0; display: flex; flex-direction: column; gap: var(--s3); }
+  .agenda li { display: flex; flex-direction: column; gap: var(--s1); }
+  .when { color: var(--muted); font-size: var(--t-xs); font-weight: 600; }
+  .what { font-weight: 600; }
+  .where { color: var(--muted); font-size: var(--t-sm); }
+</style>
+<div class="agenda">
+  <h2>{{.title}}</h2>
+  <ul>
+    {{range .events}}
+    <li><span class="when">{{.when}}</span><span class="what">{{.title}}</span>{{if .where}}<span class="where">{{.where}}</span>{{end}}</li>
+    {{end}}
+  </ul>
+  {{if .more}}<p class="where">{{.more}}</p>{{end}}
+</div>

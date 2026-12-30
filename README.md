@@ -32,6 +32,10 @@ works fully without it.
    rebuild the generated files.
 4. Review the generated changes and commit. CI re-runs the check:
    `go run ./cmd/mkregistry -root . -check`.
+5. If Falco bundles the plugin, re-run `go run ./cmd/syncplugins -root
+   ../falco-plugins` from the falco repository and commit the refreshed copy
+   there; falco's CI verifies the copy against this repository's pinned
+   commit.
 
 Published versions are immutable: never edit files under `versions/`; bump
 the version instead. See `docs/plugin-registry.md` in the falco repository
