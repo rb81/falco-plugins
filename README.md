@@ -22,6 +22,10 @@ works fully without it.
 - `index.yaml` — the generated listing of every plugin and version, with
   hashes and download URLs relative to the registry base URL.
 - `tests/run.sh` — runs every plugin's behavior tests (see below).
+- `go.mod` — a module-boundary marker only: the registry's Go test files
+  compile solely inside a falco checkout via `tests/run.sh`, and this file
+  keeps Go commands run from falco (build, vet, test) from traversing the
+  registry when CI checks it out inside the falco workspace.
 
 ## Adding or updating a plugin
 
