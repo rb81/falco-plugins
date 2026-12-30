@@ -16,3 +16,10 @@ Falco binary as a bundled plugin.
 
 - Operations stay inside the approved collection root; the plugin cannot
   reach other folders or servers.
+
+## Tests
+
+The behavior tests live in `tests/` and run through the repository's
+`tests/run.sh` against a pinned falco checkout: every operation is checked
+to delegate to the host-bound file capability, to fail without one, and to
+fail when the capability fails.

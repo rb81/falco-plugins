@@ -16,3 +16,11 @@ binary as a bundled plugin.
 - Tool calls go to the configured server, which sees their arguments.
   Connect only to servers you trust; each tool's risk class is shown before
   it runs.
+
+## Tests
+
+The behavior tests live in `tests/` and run through the repository's
+`tests/run.sh` against a pinned falco checkout: the plugin runs in Falco's
+real plugin runtime against a fake Streamable HTTP server, checking the
+modern protocol, content bounding, the legacy session fallback and the
+error mapping.

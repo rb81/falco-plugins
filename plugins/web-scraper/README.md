@@ -10,3 +10,11 @@ no settings and no account.
 
 - It processes pages the reading adapter fetched for you; it does not browse
   on its own.
+
+## Tests
+
+The behavior tests live in `tests/` and run through the repository's
+`tests/run.sh` against a pinned falco checkout: the plugin runs in Falco's
+real plugin runtime against a fake record store, checking HTML text
+extraction, part storage and read-back, re-fetch replacement, and the
+error mapping.
