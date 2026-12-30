@@ -19,3 +19,9 @@ binary as a bundled plugin.
 
 - The configured endpoint sees the prompts and messages you send. With a
   local server, nothing leaves your computer.
+
+## Tests
+
+The behavior test lives in `tests/` and runs through the repository's
+`tests/run.sh` with node: the plugin runs with a stub http helper, checking
+the speech (TTS) model listing and the audio request routing.

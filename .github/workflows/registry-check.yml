@@ -18,7 +18,7 @@ permissions:
   contents: read
 
 env:
-  FALCO_REF: ec4aa26cbd24ad89786b575b09695736f62bf483
+  FALCO_REF: f4fb9f740a3b9189cff30e7053e88193ad94420b
 
 jobs:
   check:
@@ -62,6 +62,11 @@ jobs:
         with:
           go-version-file: falco/go.mod
           cache-dependency-path: falco/go.mod
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22.23.4'
 
       - name: Run plugin behavior tests
         run: FALCO_DIR="$GITHUB_WORKSPACE/falco" ./tests/run.sh

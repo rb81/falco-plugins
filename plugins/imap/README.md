@@ -18,3 +18,10 @@ ships inside the Falco binary as a bundled plugin.
 
 - The server sees your mail and credentials. Use an app password where the
   provider offers one.
+
+## Tests
+
+The behavior tests live in `tests/` and run through the repository's
+`tests/run.sh` against a pinned falco checkout: the plugin runs in Falco's
+real plugin runtime against a fake IMAP server over TLS, checking login,
+fetch, watch, IDLE and the auth results.
