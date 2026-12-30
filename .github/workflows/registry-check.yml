@@ -27,7 +27,7 @@ permissions:
   contents: read
 
 env:
-  FALCO_REF: 0d1a0ce8f901e0abf6733277a39e8faf01a75d53
+  FALCO_REF: e89c9e9
 
 jobs:
   check:
