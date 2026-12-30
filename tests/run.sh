@@ -11,7 +11,8 @@
 # it are not tested: commit falco first.
 #
 # Each plugin with tests carries:
-#   plugins/<id>/src/plugin.js   the source under test
+#   plugins/<id>/src/            the source under test (plugin.js and any
+#                               module files), copied to sources/<id>/
 #   plugins/<id>/tests/package   the falco package the tests are copied into
 #   plugins/<id>/tests/*.go      the test files
 set -eu
@@ -31,6 +32,10 @@ for tests_dir in "$ROOT"/plugins/*/tests; do
 	id=$(basename "$(dirname "$tests_dir")")
 	target=$(cat "$tests_dir/package")
 	cp "$ROOT/plugins/$id/src/plugin.js" "$TMP/sources/$id.js"
+	# The whole src/ directory too, so tests can read module files
+	# (module.js, module-<engine>.js, card templates) next to plugin.js.
+	mkdir -p "$TMP/sources/$id"
+	cp "$ROOT/plugins/$id/src/"* "$TMP/sources/$id/"
 	for f in "$tests_dir"/*.go; do
 		base=$(basename "$f")
 		if [ -e "$TMP/falco/$target/$base" ]; then

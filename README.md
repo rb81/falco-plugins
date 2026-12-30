@@ -8,9 +8,9 @@ works fully without it.
 ## Layout
 
 - `plugins/<id>/src/` — the plugin source: `plugin.js` with its YAML front
-  matter, optionally `module.js` (browser voice plugins) and `.html` card
-  templates. This is the only hand-edited code; the directory name must equal
-  the front matter `id`.
+  matter, optionally `module.js` or per-engine `module-<engine>.js` files
+  (browser voice plugins) and `.html` card templates. This is the only
+  hand-edited code; the directory name must equal the front matter `id`.
 - `plugins/<id>/README.md` — the public description of the plugin.
 - `plugins/<id>/AGENTS.md` — rules for agents working on that plugin.
 - `plugins/<id>/tests/` — the plugin's behavior tests (Go files plus a
@@ -46,8 +46,8 @@ FALCO_DIR=../falco ./tests/run.sh
 The behavior tests import `falco/internal` packages, which a separate module
 cannot import (Go's `internal/` rule), so the script archives the falco
 repository at HEAD of `FALCO_DIR` into a temporary directory — commit falco
-first; uncommitted changes are not tested — copies each plugin's
-`src/plugin.js` and `tests/*.go` into it (the target package is named in
+first; uncommitted changes are not tested — copies each plugin's `src/`
+directory and `tests/*.go` into it (the target package is named in
 `tests/package`) and runs `go test` there. The falco working tree is never
 touched. CI checks falco out at the pinned `FALCO_REF` and runs the same
 script, so local and CI runs test the same code.
